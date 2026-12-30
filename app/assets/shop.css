@@ -1,14 +1,14 @@
 :root {
   --ink: #12131a; --muted: #5a5d6b; --line: #e3e4ea; --field: #8b8e9c; --gray: #eceef3; --panel: #f4f5f8;
-  --red: #b42318; --warn: #fff4df; --radius: 20px; --display: 'Lexend', sans-serif;
+  --red: #b42318; --warn: #fff4df; --radius: 20px; --display: 'Be Vietnam Pro', system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.5 'Be Vietnam Pro', system-ui, sans-serif; }
 h1, h2, h3, p, dl, dd, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
-h1, h2, h3 { font-family: var(--display); line-height: 1.14; letter-spacing: -.02em; text-wrap: balance; }
-h1 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; }
-h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 700; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.22; letter-spacing: -.015em; text-wrap: balance; }
+h1 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 700; }
+h2 { font-size: clamp(23px, 2.6vw, 30px); font-weight: 700; }
 h3 { font-size: 22px; font-weight: 700; }
 a { color: var(--brand); }
 img, svg { display: block; }

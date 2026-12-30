@@ -3,7 +3,7 @@ export default defineNuxtConfig({
   css: [
     '@fontsource/be-vietnam-pro/400.css', '@fontsource/be-vietnam-pro/500.css',
     '@fontsource/be-vietnam-pro/600.css', '@fontsource/be-vietnam-pro/700.css',
-    '@fontsource/lexend/600.css', '@fontsource/lexend/700.css', '@fontsource/lexend/800.css',
+    '@fontsource/be-vietnam-pro/800.css',
     '~/assets/brand.css'  // giao diện riêng của từng khu nằm trong layout: shop.css, admin.css
   ],
   app: { head: { htmlAttrs: { lang: 'vi' }, title: 'Thái Vũ Mobile', meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1' }] } },

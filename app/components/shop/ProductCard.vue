@@ -26,15 +26,15 @@ defineProps<{ item: CardItem }>()
 .pic img, .art { transition: scale .25s; }
 .art { width: 70%; }
 .card-link:hover :is(img, .art) { scale: 1.04; }
-.off { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 700; line-height: 1.4; }
+.off { position: absolute; top: 0; left: 0; padding: 4px 12px; border-radius: 0 0 14px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 700; line-height: 1.4; }
 .info { display: flex; flex-direction: column; gap: 6px; padding: 14px 2px 0; }
 h3 { font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: 0; text-wrap: wrap; }
 .card-link:hover h3 { color: var(--brand); }
 .state { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; }
-.state b { padding: 2px 9px; border-radius: 7px; background: var(--ink); color: #fff; font-weight: 600; }
+.state b { padding: 2px 9px; border-radius: 7px; background: var(--gray); font-weight: 600; }
 .pin { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .pin > i { width: 26px; height: 13px; padding: 1.5px; border: 1.5px solid var(--ink); border-radius: 4px; }
 .pin i i { display: block; height: 100%; border-radius: 1.5px; background: var(--brand); }
 p { padding-block: 2px; font-size: 14px; color: var(--muted); }
-@media (max-width: 620px) { .info { padding-top: 10px; } h3 { font-size: 15px; } .off { top: 8px; left: 8px; } .state, p { font-size: 13px; } .state { gap: 6px; } }
+@media (max-width: 620px) { .info { padding-top: 10px; } h3 { font-size: 15px; } .off { padding: 3px 9px; font-size: 13px; } .state, p { font-size: 13px; } .state { gap: 6px; } }
 </style>
