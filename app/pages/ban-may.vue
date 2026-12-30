@@ -100,7 +100,7 @@ async function send() {
 .photos input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 figure { position: relative; margin: 0; } figure img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20px; }
 figure button { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #fff; }
-aside { flex: 1 1 320px; position: sticky; top: 20px; display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 24px; background: var(--brand); color: var(--on-brand); }
+aside { flex: 1 1 320px; position: sticky; top: 88px; display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 24px; background: var(--brand); color: var(--on-brand); }
 .range { margin: 12px 0; font: 800 30px/1.3 var(--display); letter-spacing: -.02em; } .small { font-size: 15px; } .ask { margin-top: 4px; font-size: 18px; }
 .done { max-width: 640px; padding: clamp(28px, 6vw, 48px); border-radius: 28px; background: var(--brand-soft); } .done p { margin-top: 12px; } .done .base-btn { margin-top: 24px; }
 @media (max-width: 760px) { .hero svg { display: none; } aside { position: static; } .fields .battery { flex-basis: 100%; } }

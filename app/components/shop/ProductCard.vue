@@ -20,21 +20,21 @@ defineProps<{ item: CardItem }>()
   </NuxtLink>
 </template>
 <style scoped>
-.card-link { display: flex; flex-direction: column; border-radius: var(--radius); color: var(--ink); text-decoration: none; }
-.pic { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1.04; border-radius: var(--radius); overflow: hidden; }
+.card-link { position: relative; display: flex; flex-direction: column; padding: 10px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--line); color: var(--ink); text-decoration: none; overflow: hidden; transition: box-shadow .2s; }
+.card-link:hover { box-shadow: 0 0 0 1px var(--brand), 0 8px 20px rgb(18 19 26 / .1); }
+.pic { display: grid; place-items: center; aspect-ratio: 1; border-radius: 12px; overflow: hidden; }
 .pic img { width: 100%; height: 100%; object-fit: cover; }
-.pic img, .art { transition: scale .25s; }
 .art { width: 70%; }
-.card-link:hover :is(img, .art) { scale: 1.04; }
-.off { position: absolute; top: 0; left: 0; padding: 4px 12px; border-radius: 0 0 14px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 700; line-height: 1.4; }
-.info { display: flex; flex-direction: column; gap: 6px; padding: 14px 2px 0; }
-h3 { font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: 0; text-wrap: wrap; }
+.off { position: absolute; z-index: 1; top: 0; left: 0; padding: 4px 12px; border-radius: 0 0 12px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 700; line-height: 1.4; }
+.info { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 12px 2px 4px; }
+h3 { font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: 0; text-wrap: wrap; }
 .card-link:hover h3 { color: var(--brand); }
 .state { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; }
-.state b { padding: 2px 9px; border-radius: 7px; background: var(--gray); font-weight: 600; }
+.state b { padding: 2px 8px; border-radius: 6px; background: var(--gray); font-weight: 600; }
 .pin { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.pin > i { width: 26px; height: 13px; padding: 1.5px; border: 1.5px solid var(--ink); border-radius: 4px; }
+.pin > i { width: 24px; height: 12px; padding: 1.5px; border: 1.5px solid var(--ink); border-radius: 4px; }
 .pin i i { display: block; height: 100%; border-radius: 1.5px; background: var(--brand); }
 p { padding-block: 2px; font-size: 14px; color: var(--muted); }
-@media (max-width: 620px) { .info { padding-top: 10px; } h3 { font-size: 15px; } .off { padding: 3px 9px; font-size: 13px; } .state, p { font-size: 13px; } .state { gap: 6px; } }
+.info :deep(.price) { margin-top: auto; } .info :deep(.price > span:first-child) { font-size: 18px; color: var(--brand); }
+@media (max-width: 620px) { .card-link { padding: 8px; } h3 { font-size: 14px; } .off { padding: 3px 9px; font-size: 13px; } .state, p { font-size: 13px; } .state { gap: 6px; } .info :deep(.price > span:first-child) { font-size: 17px; } }
 </style>
