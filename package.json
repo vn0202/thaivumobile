@@ -1,0 +1,20 @@
+{
+  "name": "thaivumobile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "test:db": "./tests/run.sh"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^6.0.1",
+    "@supabase/supabase-js": "^2.121.0",
+    "lucide-vue-next": "^1.0.0",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.7"
+  }
+}

@@ -13,7 +13,7 @@ as_pg "$BIN/pg_ctl -D $DIR/d -o '-p $PORT -k $DIR' -l $DIR/log -w start" >/dev/n
 P="psql -X -q -h $DIR -p $PORT -U postgres -v ON_ERROR_STOP=1"
 $P -f tests/supabase_stub.sql
 # bỏ 0004_cron.sql: pg_cron chỉ có trên Supabase
-for f in supabase/migrations/000[123]*.sql; do $P -f "$f"; done
+for f in supabase/migrations/000[1235]*.sql; do $P -f "$f"; done
 $P -f supabase/seed.sql; $P -f supabase/seed.sql
 $P -f tests/scenarios.sql | grep -E '^✓|đạt$'
 

@@ -137,6 +137,12 @@ SELECT return_items(t.id('o3'));
 SELECT t.ok((SELECT status = 'returned' FROM orders WHERE id = t.id('o3')) AND (SELECT stock = 2 FROM product_variants WHERE sku = 'OP'), 'Trả hết thì đơn thành đã trả, phụ kiện về kho');
 SELECT t.fails(format('SELECT return_items(%L)', t.id('o2')), 'đã có trong kho', 'Không nhận trả máy mà shop đã mua lại');
 
+-- ===== VIỆC TẠI QUẦY =====
+INSERT INTO t.v SELECT 'bb3', (staff_create_buyback('{"customer_name":"Tại Quầy","customer_phone":"0933333333","device_description":"Máy lạ"}') ->> 'id')::uuid;
+INSERT INTO buyback_images (request_id, storage_path) VALUES (t.id('bb3'), 'x/1.jpg');
+SELECT t.ok((SELECT count(*) = 1 FROM buyback_images WHERE request_id = t.id('bb3')), 'Nhân viên tạo phiếu thu mua và thêm ảnh');
+SELECT t.fails('SELECT staff_check_voucher(''KHONGCO'', ''0933333333'', 1000000)', 'giảm giá', 'Nhân viên xem trước mã giảm giá, mã sai bị báo');
+
 -- ===== PHÂN QUYỀN =====
 SELECT t.fails(format('UPDATE product_variants SET stock = 99 WHERE id = %L', t.id('OP')), 'permission denied', 'Không sửa thẳng tồn kho');
 SELECT t.fails(format('SELECT adjust_stock(%L, -3, ''mất'')', t.id('OP')), 'Không điều chỉnh được', 'Không điều chỉnh tồn xuống âm');
@@ -153,6 +159,9 @@ UPDATE profiles SET role = 'admin';
 SELECT t.ok((SELECT count(*) = 1 AND max(role) = 'customer' FROM profiles), 'Khách đăng nhập: chỉ thấy mình, không tự lên admin');
 SELECT t.ok((SELECT count(*) = 0 FROM orders) AND (SELECT count(*) = 0 FROM customers) AND (SELECT count(*) = 0 FROM device_private) AND (SELECT count(*) = 0 FROM vouchers) AND (SELECT count(*) = 0 FROM device_costs) AND (SELECT count(*) = 0 FROM buyback_requests), 'Khách đăng nhập không thấy dữ liệu nội bộ');
 SELECT t.fails(format('SELECT cancel_order(%L, ''x'')', t.id('o2')), 'không có quyền', 'Khách không gọi được hàm nhân viên');
+SELECT t.fails('SELECT staff_create_buyback(''{}'')', 'không có quyền', 'Khách không tạo được phiếu tại quầy');
+SELECT t.fails('SELECT staff_check_voucher(''A'', ''B'', 1)', 'không có quyền', 'Khách không dò được mã giảm giá');
+SELECT t.fails(format('INSERT INTO buyback_images (request_id, storage_path) VALUES (%L, ''y'')', t.id('bb3')), 'policy', 'Khách không thêm được ảnh thu mua');
 SELECT t.fails('INSERT INTO storage.objects (bucket_id, name) VALUES (''products'', ''x'')', 'policy', 'Khách không tải ảnh lên được');
 
 SET ROLE anon; SET request.uid = '';
@@ -160,7 +169,7 @@ DO $$ DECLARE x text; BEGIN
   FOREACH x IN ARRAY ARRAY['orders','customers','order_items','payments','device_private','device_costs','buyback_requests','vouchers','profiles','suppliers','audit_logs','stock_movements','warranties','v_order_profit','v_device_margin'] LOOP
     PERFORM t.fails('SELECT * FROM public.' || x, 'permission denied', 'Khách vãng lai không đọc được ' || x);
   END LOOP;
-  FOREACH x IN ARRAY ARRAY['place_order(''{}'')','expire_orders()','track_order(''a'',''b'')','lookup_warranty(''a'',''b'')','staff_create_order(''{}'')'] LOOP
+  FOREACH x IN ARRAY ARRAY['place_order(''{}'')','expire_orders()','track_order(''a'',''b'')','lookup_warranty(''a'',''b'')','staff_create_order(''{}'')','staff_create_buyback(''{}'')','staff_check_voucher(''a'',''b'',1)'] LOOP
     PERFORM t.fails('SELECT public.' || x, 'permission denied', 'Khách vãng lai không gọi thẳng được ' || x);
   END LOOP; END $$;
 SELECT t.fails('UPDATE products SET name = ''x''', 'permission denied', 'Khách vãng lai không sửa được sản phẩm');

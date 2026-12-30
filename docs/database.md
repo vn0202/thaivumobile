@@ -8,7 +8,8 @@ Dùng một dự án Supabase **mới, trống**. Trong SQL Editor, chạy lần
 2. `supabase/migrations/0002_functions.sql`: hàm nghiệp vụ, trigger, view
 3. `supabase/migrations/0003_security.sql`: phân quyền, kho ảnh
 4. `supabase/migrations/0004_cron.sql`: tự hủy đơn quá hạn, 5 phút một lần
-5. `supabase/seed.sql`: danh mục, thương hiệu, cấu hình ban đầu
+5. `supabase/migrations/0005_staff_counter.sql`: việc tại quầy (phiếu thu mua, ảnh, xem trước mã giảm giá)
+6. `supabase/seed.sql`: danh mục, thương hiệu, cấu hình ban đầu
 
 Tạo tài khoản admin đầu tiên: thêm user trong phần Authentication, rồi chạy
 
@@ -30,7 +31,7 @@ Giá vốn của máy là tổng `device_costs`. IMEI nằm ở `device_private`
 | Ai gọi | Hàm |
 |---|---|
 | Server, bằng `service_role` (sau khi chống spam) | `place_order`, `check_voucher`, `submit_buyback`, `track_order`, `lookup_warranty`, `expire_orders` |
-| Nhân viên, bằng phiên đăng nhập | `receive_device`, `adjust_stock`, `staff_create_order`, `confirm_order`, `ship_order`, `complete_order`, `cancel_order`, `return_items`, `swap_order_device`, `add_payment`, `complete_buyback` |
+| Nhân viên, bằng phiên đăng nhập | `receive_device`, `adjust_stock`, `staff_create_order`, `confirm_order`, `ship_order`, `complete_order`, `cancel_order`, `return_items`, `swap_order_device`, `add_payment`, `complete_buyback`, `staff_create_buyback`, `staff_check_voucher` |
 | Chỉ admin | `receive_stock`; `receive_device` có `cost_price` hoặc `supplier_id` |
 
 Server phải gọi các hàm nhân viên bằng **phiên của nhân viên**, không dùng `service_role`: hàm kiểm tra quyền và nhật ký ghi tên theo phiên này.
