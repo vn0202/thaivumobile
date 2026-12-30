@@ -38,6 +38,6 @@ img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-ra
 figure div { position: absolute; right: 4px; bottom: 4px; display: flex; gap: 4px; }
 figure .btn { background: #fff; }
 label { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px dashed #9fadbc; border-radius: 8px; color: var(--muted); font-size: 13px; cursor: pointer; }
-label:hover, label:focus-within { border-color: var(--accent); color: var(--accent); }
+label:hover, label:focus-within { border-color: var(--brand); color: var(--brand); }
 label input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 </style>

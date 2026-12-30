@@ -1,1 +1,15 @@
-<template><slot /></template>
+<script setup lang="ts">
+import '~/assets/shop.css'
+</script>
+<template>
+  <div>
+    <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+    <SiteHeader />
+    <main id="noi-dung"><slot /></main>
+    <SiteFooter />
+  </div>
+</template>
+<style scoped>
+.skip { position: absolute; left: 12px; top: -80px; z-index: 50; padding: 12px 18px; border-radius: 12px; background: #fff; }
+.skip:focus { top: 12px; }
+</style>

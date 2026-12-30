@@ -1,6 +1,5 @@
 :root {
   --ink: #14202e; --muted: #5b6b7c; --line: #dde3ea; --bg: #f3f5f8; --card: #fff;
-  --accent: #0a5bd3; --accent-dark: #084aac; --accent-soft: #e6effc;
   --green: #0b7a4b; --green-soft: #e0f4ea; --amber: #8f5400; --amber-soft: #fdf0d5;
   --red: #b42318; --red-soft: #fde8e6; --gray-soft: #e9edf2;
   --r: 8px;
@@ -10,16 +9,16 @@ body { margin: 0; font: 400 15px/1.5 'Be Vietnam Pro', system-ui, sans-serif; co
 h1, h2, h3, p { margin: 0; }
 h1 { font-size: 22px; font-weight: 700; line-height: 1.3; }
 h2 { font-size: 16px; font-weight: 600; }
-a { color: var(--accent); text-decoration: none; }
+a { color: var(--brand); text-decoration: none; }
 a:hover { text-decoration: underline; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line);
   border-radius: var(--r); background: #fff; color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 500; line-height: 1; cursor: pointer; white-space: nowrap; }
 .btn:hover { border-color: #b3bfcc; text-decoration: none; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn.primary:hover { background: var(--accent-dark); }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn.primary:hover { background: var(--brand-dark); }
 .btn.danger { color: var(--red); }
 .btn.sm { min-height: 32px; padding: 0 10px; font-size: 13px; }
 .btn.icon { padding: 0; width: 32px; min-height: 32px; border-color: transparent; background: none; color: var(--muted); }
@@ -33,7 +32,7 @@ input:not([type=checkbox]):not([type=file]), select, textarea { width: 100%; min
 input::placeholder, textarea::placeholder { color: #8895a3; }
 input:disabled, select:disabled { background: var(--bg); color: var(--muted); }
 textarea { min-height: 80px; resize: vertical; }
-input[type=checkbox] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); flex: none; }
+input[type=checkbox] { width: 18px; height: 18px; margin: 0; accent-color: var(--brand); flex: none; }
 .check { display: flex; align-items: center; gap: 8px; min-height: 40px; }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 
@@ -71,7 +70,7 @@ tr.link:hover { background: #f8fafc; }
 .dl .total { font-weight: 700; font-size: 17px; color: var(--ink); }
 
 .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 500; white-space: nowrap; background: var(--gray-soft); color: #435263; }
-.tag.blue { background: var(--accent-soft); color: var(--accent-dark); }
+.tag.blue { background: var(--brand-soft); color: var(--brand-dark); }
 .tag.green { background: var(--green-soft); color: var(--green); }
 .tag.amber { background: var(--amber-soft); color: var(--amber); }
 .tag.red { background: var(--red-soft); color: var(--red); }

@@ -3,10 +3,14 @@ export default defineNuxtConfig({
   css: [
     '@fontsource/be-vietnam-pro/400.css', '@fontsource/be-vietnam-pro/500.css',
     '@fontsource/be-vietnam-pro/600.css', '@fontsource/be-vietnam-pro/700.css',
-    '~/assets/main.css'
+    '@fontsource/lexend/600.css', '@fontsource/lexend/700.css', '@fontsource/lexend/800.css',
+    '~/assets/brand.css'  // giao diện riêng của từng khu nằm trong layout: shop.css, admin.css
   ],
   app: { head: { htmlAttrs: { lang: 'vi' }, title: 'Thái Vũ Mobile', meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1' }] } },
+  components: [{ path: '~/components', pathPrefix: false }],
   runtimeConfig: {
+    // NUXT_SUPABASE_SERVICE_KEY: khóa bí mật, chỉ server đọc được, không bao giờ xuống trình duyệt
+    supabaseServiceKey: '',
     // NUXT_PUBLIC_SUPABASE_URL, NUXT_PUBLIC_SUPABASE_KEY (khóa publishable, công khai được)
     public: { supabaseUrl: '', supabaseKey: '' }
   },

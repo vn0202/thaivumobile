@@ -1,4 +1,5 @@
 <script setup lang="ts">
+definePageMeta({ layout: 'plain' })
 useHead({ title: 'Đăng nhập quản trị' })
 const db = useDb(), s = useSession(), route = useRoute()
 const { busy, run } = useBusy()

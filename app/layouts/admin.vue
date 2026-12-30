@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import '~/assets/admin.css'
 import { BadgePercent, Boxes, ChartColumn, ClipboardList, History, House, LogOut, Menu, PackageSearch, Settings, ShieldCheck, Smartphone, Tags, HandCoins, X } from 'lucide-vue-next'
 const { profile, isAdmin, signOut } = useSession()
 const db = useDb(), route = useRoute()
@@ -51,7 +52,7 @@ aside { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction:
 nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
 nav a { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: 8px; color: #35455a; font-weight: 500; }
 nav a:hover { background: var(--bg); text-decoration: none; }
-nav a.on { background: var(--accent-soft); color: var(--accent-dark); }
+nav a.on { background: var(--brand-soft); color: var(--brand-dark); }
 nav svg { width: 18px; height: 18px; flex: none; }
 nav span { flex: 1; }
 nav i { min-width: 22px; padding: 1px 6px; border-radius: 11px; background: var(--red); color: #fff; font-size: 12px; font-weight: 600; line-height: 20px; font-style: normal; text-align: center; }

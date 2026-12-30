@@ -1,9 +1,11 @@
 export const money = (n?: number | null) => n == null ? '–' : new Intl.NumberFormat('vi-VN').format(n) + 'đ'
 
-const dt = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
-const d = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
+// Luôn theo giờ Việt Nam, để server và trình duyệt ra cùng kết quả
+const timeZone = 'Asia/Ho_Chi_Minh'
+const dt = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone })
+const d = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone })
 export const dateTime = (s?: string | null) => s ? dt.format(new Date(s)) : '–'
-export const dateOnly = (s?: string | null) => s ? d.format(new Date(s.length === 10 ? s + 'T00:00:00' : s)) : '–'
+export const dateOnly = (s?: string | null) => s ? d.format(new Date(s.length === 10 ? s + 'T00:00:00+07:00' : s)) : '–'
 export const daysSince = (s: string) => Math.floor((Date.now() - +new Date(s)) / 864e5)
 
 // <input type="datetime-local"> dùng giờ máy, database lưu giờ UTC
