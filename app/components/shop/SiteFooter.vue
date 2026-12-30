@@ -1,12 +1,10 @@
 <script setup lang="ts">
-const { site, hotline } = useSite()
+const { site, hotline, tel, zalo, facebook } = useSite()
 const cols = [
   { title: 'Mua máy', links: [['Máy cũ', '/may-cu'], ['Máy mới', '/may-moi'], ['Phụ kiện', '/phu-kien'], ['Đang sale', '/may-cu?sale=1']] },
   { title: 'Dịch vụ', links: [['Bán máy cho shop', '/ban-may'], ['Đổi máy cũ lấy máy mới', '/ban-may?doi=1']] },
   { title: 'Hỗ trợ', links: [['Tra cứu đơn hàng', '/tra-cuu'], ['Tra cứu bảo hành', '/tra-cuu?muc=bao-hanh']] }
 ]
-const zalo = computed(() => { const z = String(site.value.contact.zalo ?? ''); return /^https:\/\//.test(z) ? z : z.replace(/\D/g, '') && `https://zalo.me/${z.replace(/\D/g, '')}` })
-const facebook = computed(() => /^https:\/\//.test(site.value.contact.facebook ?? '') ? site.value.contact.facebook : '')
 const year = new Date().getFullYear()
 </script>
 <template>
@@ -20,7 +18,7 @@ const year = new Date().getFullYear()
             <p v-for="s in site.stores" :key="s.id"><a v-if="/^https?:\/\//.test(s.map_url ?? '')" :href="s.map_url" target="_blank" rel="noopener">{{ s.address }}</a><template v-else>{{ s.address }}</template><template v-if="s.opening_hours"><br>Mở cửa {{ s.opening_hours }}</template></p>
           </template>
           <p v-else-if="site.contact.address">{{ site.contact.address }}</p>
-          <a v-if="hotline" class="hotline" :href="`tel:${hotline.replace(/[^\d+]/g, '')}`">{{ hotline }}</a>
+          <a v-if="hotline" class="hotline" :href="tel">{{ hotline }}</a>
           <p v-if="zalo || facebook" class="social"><a v-if="zalo" :href="zalo" target="_blank" rel="noopener">Zalo</a><a v-if="facebook" :href="facebook" target="_blank" rel="noopener">Facebook</a></p>
         </div>
         <nav v-for="c in cols" :key="c.title" :aria-label="c.title"><h2>{{ c.title }}</h2><NuxtLink v-for="[t, to] in c.links" :key="t" :to="to">{{ t }}</NuxtLink></nav>

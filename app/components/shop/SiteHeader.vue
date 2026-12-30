@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ClipboardCheck, LayoutGrid, Package, Phone, Repeat2, Search, ShieldCheck, ShoppingBag, X } from 'lucide-vue-next'
-const { hotline } = useSite(), { count } = useCart(), route = useRoute(), menu = useState('menu', () => false)
+const { hotline, tel } = useSite(), { count } = useCart(), route = useRoute(), menu = useState('menu', () => false)
 const term = ref(String(route.query.q ?? ''))
 watch(() => route.fullPath, () => { term.value = String(route.query.q ?? ''); menu.value = false })
 const search = () => { if (term.value.trim()) navigateTo({ path: '/tim-kiem', query: { q: term.value.trim() } }) }
@@ -11,7 +11,7 @@ const search = () => { if (term.value.trim()) navigateTo({ path: '/tim-kiem', qu
       <span><ClipboardCheck :size="15" aria-hidden="true" />Máy cũ có phiếu kiểm tra từng chiếc</span>
       <NuxtLink to="/ban-may?doi=1"><Repeat2 :size="15" aria-hidden="true" />Đổi máy cũ, bù tiền</NuxtLink>
       <NuxtLink to="/tra-cuu?muc=bao-hanh"><ShieldCheck :size="15" aria-hidden="true" />Tra cứu bảo hành</NuxtLink>
-      <a v-if="hotline" :href="`tel:${hotline.replace(/[^\d+]/g, '')}`"><Phone :size="15" aria-hidden="true" />{{ hotline }}</a>
+      <a v-if="hotline" :href="tel"><Phone :size="15" aria-hidden="true" />{{ hotline }}</a>
     </div></div>
     <div class="bar"><div class="wrap">
       <NuxtLink to="/" class="home" aria-label="Thái Vũ Mobile, về trang chủ"><SiteLogo /></NuxtLink>

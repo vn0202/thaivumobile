@@ -7,6 +7,7 @@ import '~/assets/shop.css'
     <SiteHeader />
     <main id="noi-dung"><slot /></main>
     <SiteFooter />
+    <ContactButtons />
     <MobileNav />
   </div>
 </template>

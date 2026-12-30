@@ -36,6 +36,9 @@ button:disabled { cursor: not-allowed; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
+/* thông báo không đè lên cụm nút liên hệ */
+body:has(.contact-buttons) .toasts { right: 84px; }
+
 /* Trang nền xám, nội dung nằm trong các khối trắng */
 .sheet { background: var(--panel); }
 .sheet .page { padding-block: 16px 48px; }
