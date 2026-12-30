@@ -28,3 +28,7 @@ Trang quản trị chạy trên trình duyệt bằng phiên của nhân viên; 
 - Component: nút, ô nhập, bộ lọc ở `app/components/base`; thẻ sản phẩm, đầu trang, giỏ hàng ở `app/components/shop`.
 - Khách đọc hàng hóa bằng khóa publishable. Đặt hàng, mã giảm giá, thu mua và tra cứu đi qua `server/api`, cần khóa bí mật `NUXT_SUPABASE_SERVICE_KEY` (Supabase → Project Settings → API Keys → Secret keys). Chỉ đặt khóa này trong `.env` trên máy hoặc biến môi trường của nơi chạy web, không đưa vào mã nguồn hay biến có chữ `PUBLIC`.
 - Giới hạn số lần gửi đếm trong bộ nhớ của từng máy chủ.
+
+## Hàng mẫu để thử
+
+`supabase/demo/add.sql` thêm 10 sản phẩm có ảnh (ảnh ở `public/demo`), `supabase/demo/remove.sql` xóa sạch cùng các đơn thử trên hàng mẫu. Xóa trước khi mở bán.
