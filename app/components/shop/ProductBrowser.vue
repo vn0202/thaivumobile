@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { LayoutGrid } from 'lucide-vue-next'
 // Danh sách hàng có bộ lọc. Bộ lọc nằm trên đường dẫn nên gửi link hay bấm quay lại đều giữ nguyên.
 const props = defineProps<{ kind: 'used' | 'new' | 'accessory' }>()
 const SIZE = 24
@@ -8,8 +9,8 @@ const PRICES: Record<string, [string, number, number]> = props.kind === 'accesso
   ? { '': ['Mọi giá', 0, 0], '0-200': ['Dưới 200K', 0, 2e5], '200-500': ['200K đến 500K', 2e5, 5e5], 'tren-500': ['Trên 500K', 5e5, 0] }
   : { '': ['Mọi giá', 0, 0], '0-5': ['Dưới 5 triệu', 0, 5e6], '5-10': ['5 đến 10 triệu', 5e6, 1e7], '10-15': ['10 đến 15 triệu', 1e7, 1.5e7], 'tren-15': ['Trên 15 triệu', 1.5e7, 0] }
 
-const db = useDb(), route = useRoute(), { ready, site, categoryName, leaves, accessoryIds } = useSite()
-await ready
+const db = useDb(), route = useRoute(), { ready, site, categoryName, leaves, accessoryIds } = useSite(), { ready: photosReady, photo } = useCategoryPhotos()
+await Promise.all([ready, photosReady])
 const str = (k: string) => typeof route.query[k] === 'string' ? route.query[k] as string : ''
 const set = (o: Record<string, string | undefined>) => navigateTo({ path: PATHS[props.kind], query: { ...route.query, trang: undefined, ...o } })
 const filter = (k: string) => computed({ get: () => str(k), set: (v: string) => { set({ [k]: v || undefined }) } })
@@ -20,7 +21,7 @@ const current = computed(() => site.value.categories.find(c => c.slug === cat.va
 const chips = computed(() => {
   const l = leaves(props.kind === 'accessory')
   const parent = current.value && !l.some(c => c.id === current.value!.id) ? [current.value] : []
-  return [{ value: '', text: 'Tất cả' }, ...[...parent, ...l].map(c => ({ value: c.slug, text: c.name }))]
+  return [{ value: '', text: 'Tất cả' }, ...[...parent, ...l].map(c => ({ value: c.slug, text: c.name, image: photo(c.slug), kind: deviceKind(c.name, c.name) }))] as { value: string, text: string, image?: string, kind?: DeviceKind }[]
 })
 const prices = Object.entries(PRICES).map(([value, [text]]) => ({ value, text }))
 
@@ -63,24 +64,23 @@ useSeoMeta({
 const link = (n: number) => ({ path: PATHS[props.kind], query: { ...route.query, trang: n > 1 ? String(n) : undefined } })
 </script>
 <template>
-  <div class="wrap page">
-    <h1>{{ title }}</h1>
-    <div class="filters">
-      <div class="row">
+  <div class="sheet"><div class="wrap page">
+    <BreadCrumb :items="current ? [['Trang chủ', '/'], [TITLES[kind], PATHS[kind]], [current.name]] : [['Trang chủ', '/'], [TITLES[kind]]]" />
+    <section class="box">
+      <div class="title"><h1>{{ title }}</h1>
         <nav v-if="kind !== 'accessory'" class="tabs" aria-label="Tình trạng máy">
           <NuxtLink v-for="k in (['used', 'new'] as const)" :key="k" :to="{ path: PATHS[k], query: { dm: cat || undefined } }" :class="{ on: kind === k }" :aria-current="kind === k ? 'page' : undefined">{{ TITLES[k] }}</NuxtLink>
-        </nav>
-        <FilterChips v-model="cat" label="Loại hàng" :items="chips" />
-      </div>
+        </nav></div>
+      <div class="kinds" role="group" aria-label="Loại hàng"><button v-for="c in chips" :key="c.value" type="button" :aria-pressed="cat === c.value" @click="cat = c.value"><img v-if="c.image" :src="c.image" alt=""><DeviceArt v-else-if="c.kind" :kind="c.kind" tone="#a9b8ff" /><LayoutGrid v-else :size="26" aria-hidden="true" /><span>{{ c.text }}</span></button></div>
+    </section>
+    <section class="box bar" aria-label="Bộ lọc">
       <FilterChips v-model="price" label="Khoảng giá" :items="prices" />
-    </div>
-    <div class="bar">
-      <span class="muted" aria-live="polite">{{ data.total }} {{ kind === 'used' ? 'máy' : 'sản phẩm' }}</span>
       <div class="right">
         <label class="sale"><input v-model="sale" type="checkbox">Đang sale</label>
         <label class="sort"><span>Sắp xếp</span><select v-model="sort"><option value="">{{ kind === 'used' ? 'Mới về' : 'Theo tên' }}</option><option value="gia-tang">Giá thấp đến cao</option><option value="gia-giam">Giá cao đến thấp</option></select></label>
       </div>
-    </div>
+    </section>
+    <p class="count" aria-live="polite">{{ data.total }} {{ kind === 'used' ? 'máy' : 'sản phẩm' }}</p>
     <div v-if="error" class="none"><p>Chưa tải được danh sách</p><BaseButton @click="refresh()">Tải lại</BaseButton></div>
     <div v-else-if="!data.items.length" class="none">
       <p>{{ cat || price || sale ? 'Chưa có hàng khớp bộ lọc' : 'Shop đang cập nhật hàng' }}</p>
@@ -95,23 +95,27 @@ const link = (n: number) => ({ path: PATHS[props.kind], query: { ...route.query,
         <BaseButton v-if="page < pages" kind="outline" :to="$router.resolve(link(page + 1)).href">Trang sau</BaseButton>
       </nav>
     </template>
-  </div>
+  </div></div>
 </template>
 <style scoped>
-.filters { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
-.row > * { min-width: 0; max-width: 100%; }
-.tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--gray); }
-.tabs a { display: grid; place-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; }
+.title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+h1 { font-size: clamp(24px, 3vw, 32px); }
+.tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--gray); }
+.tabs a { display: grid; place-items: center; min-height: 44px; padding: 0 20px; border-radius: 9px; color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; }
 .tabs a.on { background: var(--brand); color: var(--on-brand); }
-.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 20px 0 22px; padding-top: 18px; border-top: 1px solid var(--line); }
-.right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
-.right label { display: flex; align-items: center; gap: 10px; }
+.kinds { display: flex; gap: 10px; margin: 14px -2px -2px; padding: 2px; overflow-x: auto; scrollbar-width: none; }
+.kinds button { flex: 1 0 104px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; height: 104px; padding: 10px 6px; border: 0; border-radius: 12px; background: var(--panel); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.kinds button:hover { background: var(--brand-soft); } .kinds [aria-pressed=true] { background: var(--brand-soft); box-shadow: inset 0 0 0 2px var(--brand); color: var(--brand); }
+.kinds :is(img, svg) { height: 58px; width: 58px; object-fit: contain; } .kinds .lucide { width: 28px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 12px; padding-block: 12px; } .bar > * { min-width: 0; max-width: 100%; }
+.right { display: flex; align-items: center; gap: 8px 20px; }
+.right label { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .sale { min-height: 44px; cursor: pointer; }
 .sale input { width: 20px; height: 20px; margin: 0; accent-color: var(--brand); }
 select { height: 44px; padding: 0 12px; border: 1.5px solid var(--field); border-radius: 12px; background: #fff; font-weight: 500; }
-.none { padding: 48px 24px; border-radius: 24px; background: var(--brand-soft); text-align: center; }
+.count { margin: 16px 2px 12px; font-weight: 600; }
+.none { padding: 48px 24px; border-radius: 16px; background: #fff; text-align: center; }
 .none p { margin-bottom: 16px; font: 600 20px/1.3 var(--display); }
-.pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; margin-top: 48px; }
-@media (max-width: 620px) { .sort span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .right { width: 100%; justify-content: space-between; } }
+.pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; margin-top: 32px; }
+@media (max-width: 620px) { .kinds button { flex-basis: 84px; height: 88px; font-size: 13px; } .kinds :is(img, svg) { width: 46px; height: 46px; } .sort span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .right { width: 100%; justify-content: space-between; } .tabs { flex: 1 1 100%; } .tabs a { flex: 1; } }
 </style>

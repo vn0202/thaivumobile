@@ -15,11 +15,12 @@ watch(() => props.images, () => { i.value = 0 })
   </div>
 </template>
 <style scoped>
-.main { display: grid; place-items: center; aspect-ratio: 1; border-radius: 28px; overflow: hidden; }
-.main img { width: 100%; height: 100%; object-fit: contain; }
-.art { width: 66%; }
-.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 10px; margin-top: 12px; }
-button { padding: 0; aspect-ratio: 1; border: 3px solid transparent; border-radius: 18px; background: var(--panel); overflow: hidden; }
+.main { position: relative; display: grid; place-items: center; aspect-ratio: 1.45; border-radius: 14px; overflow: hidden; }
+.main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.art { width: 44%; }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, 76px); gap: 10px; margin-top: 12px; }
+button { padding: 0; aspect-ratio: 1; border: 2px solid transparent; border-radius: 12px; background: var(--panel); overflow: hidden; }
 button[aria-pressed=true] { border-color: var(--brand); }
 button img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) { .main { aspect-ratio: 1.1; } .art { width: 62%; } }
 </style>

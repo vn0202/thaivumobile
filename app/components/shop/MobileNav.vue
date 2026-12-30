@@ -3,7 +3,7 @@ import { ArrowLeftRight, Home, LayoutGrid, Package } from 'lucide-vue-next'
 const menu = useState('menu', () => false)
 </script>
 <template>
-  <nav aria-label="Thanh dưới">
+  <nav aria-label="Thanh dưới" class="mobile-nav">
     <NuxtLink to="/"><Home :size="22" aria-hidden="true" />Trang chủ</NuxtLink>
     <button type="button" :aria-expanded="menu" @click="menu = !menu"><LayoutGrid :size="22" aria-hidden="true" />Danh mục</button>
     <NuxtLink to="/ban-may"><ArrowLeftRight :size="22" aria-hidden="true" />Bán máy</NuxtLink>

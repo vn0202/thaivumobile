@@ -3,12 +3,11 @@ import type { Slide } from '~/components/shop/BannerSlider.vue'
 const db = useDb(), { ready, site, categoryName, accessoryIds, leaves } = useSite()
 await ready
 useSeoMeta({ title: 'Thái Vũ Mobile - Mua bán điện thoại, iPad, laptop cũ và mới', description: 'Mua bán, đổi điện thoại, iPad, laptop cũ và mới. Máy cũ ghi rõ loại, pin và phiếu kiểm tra từng chiếc.' })
-const EMPTY = { sale: [] as CardItem[], used: [] as CardItem[], fresh: [] as CardItem[], groups: [] as { id: string, items: CardItem[] }[], checked: null as any, photos: {} as Record<string, string> }
+const EMPTY = { sale: [] as CardItem[], used: [] as CardItem[], fresh: [] as CardItem[], groups: [] as { id: string, items: CardItem[] }[], checked: null as any }
 const { data } = await useAsyncData('home', async () => {
-  const [used, fresh, photos] = await Promise.all([
+  const [used, fresh] = await Promise.all([
     q<any[]>(db.from('v_used_devices').select(USED_COLS + ',inspection,defect_note,included_accessories').eq('status', 'available').order('created_at', { ascending: false }).limit(60)),
-    q<any[]>(db.from('v_variants').select(NEW_COLS).eq('in_stock', true).order('sale_price', { ascending: false }).limit(200)),
-    q<any[]>(db.from('products').select('category_id,thumbnail_url').not('thumbnail_url', 'is', null).order('created_at', { ascending: false }).order('name').limit(200))
+    q<any[]>(db.from('v_variants').select(NEW_COLS).eq('in_stock', true).order('sale_price', { ascending: false }).limit(200))
   ])
   const devices = await withPhotos(db, used), acc = (r: any) => accessoryIds.value.includes(r.category_id)
   const card = (d: any) => usedCard(d, categoryName(d.category_id)), cards = (rows: any[]) => newCards(rows, categoryName)
@@ -19,13 +18,12 @@ const { data } = await useAsyncData('home', async () => {
       const inside = (r: any) => categoryIds(site.value.categories, c.slug).includes(r.category_id)
       return { id: c.id, items: [...devices.filter(inside).slice(0, 7).map(card), ...cards(fresh.filter(inside)).slice(0, 5)] }
     }).filter(g => g.items.length),
-    checked: devices.find(d => d.image && Object.keys(d.inspection ?? {}).length > 3) ?? null,
-    photos: Object.fromEntries([...photos].reverse().map(p => [p.category_id, p.thumbnail_url])) as Record<string, string>
+    checked: devices.find(d => d.image && Object.keys(d.inspection ?? {}).length > 3) ?? null
   }
 }, { default: () => EMPTY })
-const { data: models } = await useBuybackPrices()
+const { data: models } = await useBuybackPrices(), { ready: photosReady, photo } = useCategoryPhotos()
+await photosReady
 
-const photo = (slug: string) => categoryIds(site.value.categories, slug).map(id => data.value.photos[id]).find(Boolean)
 const link = (c: Category) => accessoryIds.value.includes(c.id) ? '/phu-kien' : `/may-cu?dm=${c.slug}`
 
 // Banner lấy từ hàng thật: ưu tiên máy đang sale, mỗi dòng máy một lần

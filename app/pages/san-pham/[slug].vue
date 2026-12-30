@@ -1,15 +1,19 @@
 <script setup lang="ts">
+import { ShoppingBag } from 'lucide-vue-next'
 const db = useDb(), slug = String(useRoute().params.slug), cart = useCart(), { ready, site, categoryName, accessoryIds } = useSite()
 await ready
 const { data, error } = await useAsyncData(`product-${slug}`, async () => {
   const p = await q<any>(db.from('products').select('id,name,slug,category_id,tracking,description,specifications,thumbnail_url,seo_title,seo_description').eq('slug', slug).eq('is_active', true).maybeSingle())
   if (!p) return null
-  const [variants, photos, used] = await Promise.all([
+  const inAcc = accessoryIds.value.includes(p.category_id), accList = accessoryIds.value
+  const [variants, photos, used, others] = await Promise.all([
     q<any[]>(db.from('v_variants').select(NEW_COLS + ',promotion_name,promotion_ends_at').eq('product_id', p.id).order('storage_gb').order('color')),
     q<any[]>(db.from('product_images').select('image_url,color').eq('product_id', p.id).order('sort_order')),
-    q<any[]>(db.from('v_used_devices').select(USED_COLS).eq('product_id', p.id).eq('status', 'available').order('sale_price').limit(8))
+    q<any[]>(db.from('v_used_devices').select(USED_COLS).eq('product_id', p.id).eq('status', 'available').order('sale_price').limit(8)),
+    q<any[]>((inAcc ? db.from('v_variants').select(NEW_COLS).in('category_id', accList) : db.from('v_variants').select(NEW_COLS).not('category_id', 'in', `(${accList.join(',')})`))
+      .eq('in_stock', true).neq('product_id', p.id).order('variant_id').limit(60))
   ])
-  return { p, variants, photos, used: (await withPhotos(db, used)).map(x => usedCard(x, categoryName(x.category_id))) }
+  return { p, variants, photos, related: newCards(others, categoryName).slice(0, 10), used: (await withPhotos(db, used)).map(x => usedCard(x, categoryName(x.category_id))) }
 })
 if (error.value) throw createError({ statusCode: 503, message: 'Chưa tải được sản phẩm này', fatal: true })
 if (!data.value) throw createError({ statusCode: 404, message: 'Không tìm thấy sản phẩm này', fatal: true })
@@ -45,43 +49,46 @@ useSeoMeta({
 })
 </script>
 <template>
-  <div class="wrap page detail-page">
-    <BreadCrumb :items="[[accessory ? 'Phụ kiện' : 'Máy mới', list], ...(category ? [[category.name, `${list}?dm=${category.slug}`] as [string, string]] : []), [p.name]]" />
+  <div class="sheet"><div class="wrap page detail-page">
+    <BreadCrumb :items="[['Trang chủ', '/'], [accessory ? 'Phụ kiện' : 'Máy mới', list], ...(category ? [[category.name, `${list}?dm=${category.slug}`] as [string, string]] : []), [p.name]]" />
     <div class="detail">
-      <PhotoGallery :images="images" :name="p.name" :kind="deviceKind(p.name, category?.name)" v-bind="tint(v?.color, p.slug)" />
-      <div>
-        <h1>{{ p.name }}</h1>
-        <p class="sub">{{ accessory ? 'Phụ kiện mới' : 'Máy mới' }}</p>
-        <template v-if="v">
-          <PriceTag v-if="v.in_stock" large :price="v.sale_price" :list-price="v.list_price"><span v-if="v.promotion_name" class="sale">Sale đến {{ dateOnly(v.promotion_ends_at).slice(0, 5) }}</span></PriceTag>
-          <div class="pick">
-            <template v-if="ambiguous"><b>Phiên bản</b><FilterChips v-model="sku" label="Phiên bản" :items="variants.map(x => ({ value: x.variant_id, text: [storageText(x), x.color, x.sku].filter(Boolean).join(', ') }))" /></template>
-            <template v-else>
-              <template v-if="sizes.length"><b>Dung lượng</b><FilterChips v-model="size" label="Dung lượng" :items="sizes" /></template>
-              <template v-if="colors.length"><b>Màu</b><FilterChips v-model="color" label="Màu" :items="colors" /></template>
+      <div class="box photo"><PhotoGallery :images="images" :name="p.name" :kind="deviceKind(p.name, category?.name)" v-bind="tint(v?.color, p.slug)" /></div>
+      <div class="buy">
+        <div class="box">
+          <h1>{{ p.name }}</h1>
+          <p class="sub">{{ accessory ? 'Phụ kiện mới' : 'Máy mới' }}</p>
+          <template v-if="v">
+            <PriceTag v-if="v.in_stock" large :price="v.sale_price" :list-price="v.list_price"><span v-if="v.promotion_name" class="sale">Sale đến {{ dateOnly(v.promotion_ends_at).slice(0, 5) }}</span></PriceTag>
+            <div class="pick">
+              <template v-if="ambiguous"><b>Phiên bản</b><FilterChips v-model="sku" label="Phiên bản" :items="variants.map(x => ({ value: x.variant_id, text: [storageText(x), x.color, x.sku].filter(Boolean).join(', ') }))" /></template>
+              <template v-else>
+                <template v-if="sizes.length"><b>Dung lượng</b><FilterChips v-model="size" label="Dung lượng" :items="sizes" /></template>
+                <template v-if="colors.length"><b>Màu</b><FilterChips v-model="color" label="Màu" :items="colors" /></template>
+              </template>
+            </div>
+            <template v-if="v.in_stock">
+              <div class="actions wide-only"><BaseButton large @click="buy(true)">Đặt mua</BaseButton><BaseButton large kind="outline" @click="buy(false)">Thêm vào giỏ</BaseButton></div>
+              <p v-if="!accessory" class="hint">Có máy cũ? <NuxtLink :to="`/ban-may?doi=${v.variant_id}`">Đổi máy cũ, bù tiền</NuxtLink></p>
             </template>
-          </div>
-          <template v-if="v.in_stock">
-            <div class="actions"><BaseButton large @click="buy(true)">Đặt mua</BaseButton><BaseButton large kind="outline" @click="buy(false)">Thêm vào giỏ</BaseButton></div>
-            <p v-if="!accessory" class="hint">Có máy cũ? <NuxtLink :to="`/ban-may?doi=${v.variant_id}`">Đổi máy cũ, bù tiền</NuxtLink></p>
+            <div v-else class="gone"><p><b>{{ variants.length > 1 ? 'Phiên bản này đang hết hàng' : 'Đang hết hàng mới' }}</b></p></div>
           </template>
-          <div v-else class="gone"><p><b>{{ variants.length > 1 ? 'Phiên bản này đang hết hàng' : 'Đang hết hàng mới' }}</b></p></div>
-        </template>
-        <div v-else class="gone"><p><b>Sản phẩm chưa mở bán</b></p></div>
-        <section v-if="specs.length" class="specs"><h3>Thông số</h3><dl class="spec-list"><div v-for="[k, t] in specs" :key="k"><dt>{{ k }}</dt><dd>{{ t }}</dd></div></dl></section>
+          <div v-else class="gone"><p><b>Sản phẩm chưa mở bán</b></p></div>
+        </div>
+        <StoreBox />
+      </div>
+      <div class="info">
+        <section v-if="specs.length" class="box"><h2>Thông số</h2><dl class="spec-list"><div v-for="[k, t] in specs" :key="k"><dt>{{ k }}</dt><dd>{{ t }}</dd></div></dl></section>
+        <section v-if="p.description" class="box about"><h2>Mô tả</h2><p>{{ p.description }}</p></section>
       </div>
     </div>
-    <section v-if="p.description" class="about"><h2>Mô tả</h2><p>{{ p.description }}</p></section>
-    <ProductSection v-if="data!.used.length" :title="`${p.name} cũ`" :items="data!.used" class="more" />
-  </div>
+    <ProductSection v-if="data!.used.length" row :title="`${p.name} cũ`" :items="data!.used" class="more" />
+    <ProductSection v-if="data!.related.length" row :title="`${accessory ? 'Phụ kiện' : 'Máy mới'} khác`" :items="data!.related" class="more" />
+    <BuyBar v-if="v?.in_stock" :price="v.sale_price" :list-price="v.list_price"><button type="button" class="add" aria-label="Thêm vào giỏ" @click="buy(false)"><ShoppingBag :size="22" /></button><BaseButton @click="buy(true)">Đặt mua</BaseButton></BuyBar>
+  </div></div>
 </template>
 <style scoped>
-.pick { display: flex; flex-direction: column; gap: 8px; margin: 24px 0; }
+.pick { display: flex; flex-direction: column; gap: 8px; margin: 18px 0; }
 .pick b { font-size: 15px; font-weight: 600; }
-.pick > div + b { margin-top: 10px; }
-.spec-list { margin-top: 12px; }
-.spec-list div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
-.spec-list dd { font-weight: 600; text-align: right; }
-.about { margin-top: 56px; max-width: 75ch; }
-.about p { margin-top: 14px; white-space: pre-line; overflow-wrap: anywhere; }
+.pick > div + b { margin-top: 6px; }
+.add { display: grid; place-items: center; width: 48px; height: 48px; border: 1.5px solid var(--brand); border-radius: 50%; background: #fff; color: var(--brand); }
 </style>

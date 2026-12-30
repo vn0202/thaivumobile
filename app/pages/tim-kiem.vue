@@ -22,13 +22,13 @@ const none = computed(() => !data.value.used.length && !data.value.fresh.length 
 useHead({ title: () => `Tìm ${term.value} - Thái Vũ Mobile`, meta: [{ name: 'robots', content: 'noindex' }] })
 </script>
 <template>
-  <div class="wrap page stack">
+  <div class="sheet"><div class="wrap page stack">
     <h1>{{ term ? `Kết quả cho “${term}”` : 'Tìm sản phẩm' }}</h1>
     <div v-if="error"><p>Chưa tìm được lúc này.</p><br><BaseButton @click="refresh()">Thử lại</BaseButton></div>
     <div v-else-if="none" class="none"><p>{{ term ? 'Chưa có máy nào khớp. Thử gõ ngắn hơn, ví dụ “iPhone 13”.' : 'Gõ tên máy vào ô tìm kiếm phía trên.' }}</p><BaseButton to="/may-cu">Xem máy cũ</BaseButton></div>
     <ProductSection v-if="data.used.length" title="Máy cũ" :items="data.used" />
     <ProductSection v-if="data.fresh.length" title="Máy mới" :items="data.fresh" />
     <ProductSection v-if="data.accessories.length" title="Phụ kiện" :items="data.accessories" />
-  </div>
+  </div></div>
 </template>
-<style scoped>.none p { margin-bottom: 20px; }</style>
+<style scoped>.stack { gap: 16px; } h1 { font-size: clamp(22px, 3vw, 30px); } .none p { margin-bottom: 20px; }</style>
