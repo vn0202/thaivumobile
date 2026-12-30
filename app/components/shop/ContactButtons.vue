@@ -15,6 +15,13 @@ const { hotline, tel, zalo, facebook } = useSite()
 a { position: relative; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; color: #fff; text-decoration: none; box-shadow: 0 0 0 2px #fff, 0 6px 16px rgb(18 19 26 / .28); transition: scale .15s; }
 a:hover { scale: 1.07; }
 .fb { background: #0866ff; } .zalo { background: #0068ff; } .zalo b { font-size: 15px; font-weight: 800; letter-spacing: -.03em; } .call { background: var(--accent); color: var(--on-accent); }
+/* lắc nhẹ lần lượt từng nút, mỗi 5 giây một lần; dừng khi khách rê chuột hoặc máy đặt giảm chuyển động */
+@keyframes shake { 0%, 14%, 100% { rotate: 0deg; } 2%, 6%, 10% { rotate: -11deg; } 4%, 8%, 12% { rotate: 11deg; } }
+@media (prefers-reduced-motion: no-preference) {
+  a { animation: shake 5s ease-in-out 2s infinite; }
+  .zalo { animation-delay: 2.8s; } .fb { animation-delay: 3.6s; }
+  .contact-buttons:is(:hover, :focus-within) a { animation: none; }
+}
 /* nhãn hiện khi rê chuột hoặc bấm Tab tới */
 span { position: absolute; right: 60px; padding: 7px 12px; border-radius: 9px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity .15s; }
 a:is(:hover, :focus-visible) span { opacity: 1; visibility: visible; }
