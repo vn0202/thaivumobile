@@ -71,7 +71,7 @@ const link = (n: number) => ({ path: PATHS[props.kind], query: { ...route.query,
         <nav v-if="kind !== 'accessory'" class="tabs" aria-label="Tình trạng máy">
           <NuxtLink v-for="k in (['used', 'new'] as const)" :key="k" :to="{ path: PATHS[k], query: { dm: cat || undefined } }" :class="{ on: kind === k }" :aria-current="kind === k ? 'page' : undefined">{{ TITLES[k] }}</NuxtLink>
         </nav></div>
-      <div class="kinds" role="group" aria-label="Loại hàng"><button v-for="c in chips" :key="c.value" type="button" :aria-pressed="cat === c.value" @click="cat = c.value"><img v-if="c.image" :src="c.image" alt=""><DeviceArt v-else-if="c.kind" :kind="c.kind" tone="#a9b8ff" /><LayoutGrid v-else :size="26" aria-hidden="true" /><span>{{ c.text }}</span></button></div>
+      <div class="kinds" role="group" aria-label="Loại hàng"><button v-for="c in chips" :key="c.value" type="button" :aria-pressed="cat === c.value" @click="cat = c.value"><img v-if="c.image" :src="c.image" alt=""><DeviceArt v-else-if="c.kind" :kind="c.kind" tone="#c3c7d1" /><LayoutGrid v-else :size="26" aria-hidden="true" /><span>{{ c.text }}</span></button></div>
     </section>
     <section class="box bar" aria-label="Bộ lọc">
       <FilterChips v-model="price" label="Khoảng giá" :items="prices" />

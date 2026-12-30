@@ -79,7 +79,7 @@ const range = computed(() => models.value.find(m => m.id === pick.id)?.prices[pi
         </div>
       </section>
 
-      <nav class="box quick" aria-label="Chọn nhanh"><NuxtLink v-for="c in quick" :key="c.name" :to="c.to"><img v-if="c.image" :src="c.image" alt=""><DeviceArt v-else :kind="c.kind" tone="#a9b8ff" />{{ c.name }}</NuxtLink></nav>
+      <nav class="box quick" aria-label="Chọn nhanh"><NuxtLink v-for="c in quick" :key="c.name" :to="c.to"><img v-if="c.image" :src="c.image" alt=""><DeviceArt v-else :kind="c.kind" tone="#c3c7d1" />{{ c.name }}</NuxtLink></nav>
 
       <section v-if="tabs.length" class="deal">
         <h2 class="sr">Hàng nổi bật</h2>

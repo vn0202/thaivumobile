@@ -17,7 +17,7 @@ onUnmounted(stop)
     <div class="stage">
       <NuxtLink v-for="(s, i) in slides" :key="s.key" :to="s.to" class="slide" :class="[s.look, { on: i === now }]" :inert="i !== now">
         <span class="say"><strong>{{ s.title }}</strong><span>{{ s.text }}</span><em v-if="s.price">{{ s.price }}</em><i>{{ s.cta }}</i></span>
-        <span class="pics" :class="{ two: s.images.length > 1 }"><img v-for="m in s.images" :key="m" :src="m" alt="" :loading="i ? 'lazy' : 'eager'"><DeviceArt v-if="!s.images.length" kind="pro" tone="#c9d3ff" /></span>
+        <span class="pics" :class="{ two: s.images.length > 1 }"><img v-for="m in s.images" :key="m" :src="m" alt="" :loading="i ? 'lazy' : 'eager'"><DeviceArt v-if="!s.images.length" kind="pro" tone="#c3c7d1" /></span>
       </NuxtLink>
     </div>
   </div>
