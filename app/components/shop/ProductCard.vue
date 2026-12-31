@@ -33,7 +33,7 @@ h3 { font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: 0; tex
 .state b { padding: 2px 8px; border-radius: 6px; background: var(--gray); font-weight: 600; }
 .pin { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .pin > i { width: 24px; height: 12px; padding: 1.5px; border: 1.5px solid var(--ink); border-radius: 4px; }
-.pin i i { display: block; height: 100%; border-radius: 1.5px; background: var(--brand); }
+.pin i i { display: block; height: 100%; border-radius: 1.5px; background: #1a8a4a; }
 p { padding-block: 2px; font-size: 14px; color: var(--muted); }
 .info :deep(.price) { margin-top: auto; } .info :deep(.price > span:first-child) { font-size: 18px; color: var(--brand); }
 @media (max-width: 620px) { .card-link { padding: 8px; } h3 { font-size: 14px; } .off { padding: 3px 9px; font-size: 13px; } .state, p { font-size: 13px; } .state { gap: 6px; } .info :deep(.price > span:first-child) { font-size: 17px; } }

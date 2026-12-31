@@ -33,7 +33,7 @@ onUnmounted(stop)
 .slide { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 12px; min-height: 300px; padding: 20px 20px 20px 36px; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s; }
 .on { opacity: 1; visibility: visible; }
 .brand { background: linear-gradient(120deg, var(--brand), var(--brand-dark)); color: var(--on-brand); }
-.dark { background: linear-gradient(120deg, #12131a, color-mix(in srgb, var(--brand) 45%, #12131a)); color: #fff; }
+.dark { background: linear-gradient(120deg, var(--brand-dark), color-mix(in srgb, var(--brand) 82%, white)); color: var(--on-brand); }
 .accent { background: var(--accent); color: var(--on-accent); }
 .say { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 strong { font-size: clamp(22px, 2.5vw, 34px); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }

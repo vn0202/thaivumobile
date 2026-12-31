@@ -1,10 +1,10 @@
 /* MÀU THƯƠNG HIỆU: đổi ở đây là cả trang bán hàng và trang quản trị đổi theo.
-   Bộ màu khác đã thử: xanh điện #1f3bff + #d4ff3a, đỏ #c8102e + #ffd84a, cam #d4460b + #ffe066, xanh ngọc #00695c + #ffd23f */
+   Bộ màu khác đã thử: xanh điện #1f3bff + #d4ff3a, đen #17181c + #ff8a1f, cam #d4460b + #ffe066, xanh ngọc #00695c + #ffd23f */
 :root {
-  --brand: #17181c;      /* đầu trang, nút chính, giá */
+  --brand: #d70018;      /* đầu trang, nút chính, giá */
   --on-brand: #fff;      /* chữ trên nền brand */
-  --accent: #ff8a1f;     /* nút nổi bật, nhãn sale */
-  --on-accent: #12131a;  /* chữ trên nền accent */
+  --accent: #ffd21f;     /* nút nổi bật, nhãn sale */
+  --on-accent: #3a1200;  /* chữ trên nền accent */
   /* tự tính, không cần sửa */
   --brand-dark: color-mix(in srgb, var(--brand) 78%, black);
   --brand-soft: color-mix(in srgb, var(--brand) 9%, white);

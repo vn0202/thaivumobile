@@ -125,7 +125,7 @@ select { width: 100%; height: 46px; padding: 0 10px; border: 1.5px solid var(--f
 .grades button { min-height: 44px; border: 0; border-radius: 10px; background: var(--gray); font-size: 14px; font-weight: 600; } .grades [aria-pressed=true] { background: var(--ink); color: #fff; }
 .calc p { margin: auto 0 14px; padding-top: 14px; font-size: 14px; color: var(--muted); } .calc strong { display: block; font-size: 17px; line-height: 1.4; letter-spacing: -.02em; color: var(--brand); } .calc small { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .quick { display: none; }
-.deal { border: 2px solid var(--brand); border-radius: 18px; background: var(--brand-soft); overflow: hidden; }
+.deal { border-radius: 18px; background: var(--brand-soft); overflow: hidden; }
 .heads { display: flex; background: #fff; } .heads button { flex: 1 1 0; min-height: 56px; padding: 0 8px; border: 0; background: var(--gray); font: 700 19px/1.25 var(--display); color: var(--muted); }
 .heads [aria-pressed=true] { border-radius: 14px 14px 0 0; background: var(--brand); color: var(--on-brand); } .heads button:focus-visible { outline-offset: -4px; box-shadow: none; }
 .in { padding: 18px; }
