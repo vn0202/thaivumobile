@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Trash2 } from 'lucide-vue-next'
+import { ExternalLink, Trash2 } from 'lucide-vue-next'
 const db = useDb(), id = String(useRoute().params.id), { isAdmin } = useSession()
 const { busy, run } = useBusy()
 const d = ref<any>(null), m = ref<any>(null), images = ref<string[]>([]), costs = ref<any[]>([]), margin = ref<any>(null), orders = ref<any[]>([])
@@ -47,7 +47,7 @@ const remove = () => { if (confirm('Xóa máy này khỏi kho? Chỉ nên xóa k
   <p v-if="!d" class="empty">{{ busy ? 'Đang tải...' : 'Không tìm thấy máy' }}</p>
   <template v-else>
     <div class="head"><div><div class="row"><h1>{{ d.variant.product.name }} {{ variantLabel(d.variant) }}</h1><UiTag :of="DEVICE_STATUS" :value="d.status" /></div><p class="muted small">{{ d.code }} · {{ d.condition === 'new' ? 'Máy mới' : 'Máy cũ' }} · nhập {{ dateOnly(d.created_at) }}</p></div>
-      <div class="row"><NuxtLink v-if="d.status === 'available' && d.condition === 'used'" class="btn primary" :to="`/admin/orders/new?device=${id}`">Bán máy này</NuxtLink>
+      <div class="row"><NuxtLink v-if="d.status === 'available' && d.condition === 'used'" class="btn" :to="`/may/${d.code}`" target="_blank">Xem trên web<ExternalLink /></NuxtLink><NuxtLink v-if="d.status === 'available' && d.condition === 'used'" class="btn primary" :to="`/admin/orders/new?device=${id}`">Bán máy này</NuxtLink>
         <button v-for="[s, t] in moves[d.status] ?? []" :key="s" class="btn" :class="{ primary: s === 'available' }" :disabled="busy" @click="move(s)">{{ t }}</button></div></div>
     <p v-if="locked" class="note">{{ d.status === 'sold' ? 'Máy đã bán.' : 'Máy đang được giữ cho đơn hàng.' }} Trạng thái chỉ đổi được từ đơn hàng.</p>
     <div class="cols">

@@ -29,11 +29,11 @@ onUnmounted(() => clearTimeout(timer))
   </div>
 </template>
 <style scoped>
-.picked { min-height: 40px; padding: 4px 4px 4px 10px; border: 1px solid #c4cdd8; border-radius: var(--r); background: var(--brand-soft); flex-wrap: nowrap; }
+.picked { min-height: 40px; padding: 4px 4px 4px 10px; border: 1px solid #c4cdd8; border-radius: var(--r); background: var(--gray-soft); flex-wrap: nowrap; }
 .picker { position: relative; }
 .menu { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0; max-height: 280px; overflow-y: auto; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px #14202e26; }
 .menu p { padding: 8px; }
 .menu button { display: block; width: 100%; padding: 8px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.menu button:hover, .menu button:focus { background: var(--brand-soft); outline: 0; }
+.menu button:hover, .menu button:focus { background: var(--gray-soft); outline: 0; }
 small { display: block; color: var(--muted); }
 </style>

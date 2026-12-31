@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { Plus, X } from 'lucide-vue-next'
+import { ExternalLink, Plus, X } from 'lucide-vue-next'
 const db = useDb(), route = useRoute(), id = String(route.params.id), isNew = id === 'new'
 const { busy, run } = useBusy()
 const p = ref<any>(isNew ? { name: '', slug: '', brand_id: null, category_id: null, tracking: route.query.tracking === 'quantity' ? 'quantity' : 'serial', description: '', is_active: true, seo_title: '', seo_description: '' } : null)
 const specs = ref<{ k: string, v: string }[]>([]), images = ref<string[]>([]), oldImages = ref<any[]>([]), variants = ref<any[]>([]), cats = ref<any[]>([]), brands = ref<any[]>([]), v = ref<any>(null)
-const slugTouched = ref(!isNew)
+const slugTouched = ref(!isNew), colorOf = ref<Record<string, string>>({}), live = ref('')
+const colors = computed(() => [...new Set(variants.value.map(x => x.color).filter(Boolean))] as string[])
 const COLS = 'id,name,slug,brand_id,category_id,tracking,description,is_active,seo_title,seo_description,specifications'
 async function load() {
   if (isNew) return
@@ -15,6 +16,8 @@ async function load() {
   specs.value = Object.entries(specifications ?? {}).map(([k, v]) => ({ k, v: String(v) }))
   oldImages.value = product_images.sort((a: any, b: any) => a.sort_order - b.sort_order)
   images.value = oldImages.value.map(i => i.image_url)
+  colorOf.value = Object.fromEntries(oldImages.value.map(i => [i.image_url, i.color ?? '']))
+  live.value = rest.is_active && product_variants.some((x: any) => x.is_active) ? `/san-pham/${rest.slug}` : ''
   variants.value = product_variants.sort((a: any, b: any) => a.price - b.price)
 }
 onMounted(() => run(async () => { [cats.value, brands.value] = await Promise.all([q(db.from('categories').select('id,name,parent_id').order('sort_order')), q(db.from('brands').select('id,name').order('sort_order'))]); await load() }))
@@ -28,9 +31,9 @@ const save = () => run(async () => {
   const gone = oldImages.value.filter(i => !images.value.includes(i.image_url)).map(i => i.id)
   if (gone.length) await q(db.from('product_images').delete().in('id', gone))
   for (const [i, url] of images.value.entries()) {
-    const o = oldImages.value.find(x => x.image_url === url)
-    if (!o) await q(db.from('product_images').insert({ product_id: pid, image_url: url, sort_order: i }))
-    else if (o.sort_order !== i) await q(db.from('product_images').update({ sort_order: i }).eq('id', o.id))
+    const o = oldImages.value.find(x => x.image_url === url), color = colorOf.value[url] || null
+    if (!o) await q(db.from('product_images').insert({ product_id: pid, image_url: url, color, sort_order: i }))
+    else if (o.sort_order !== i || o.color !== color) await q(db.from('product_images').update({ sort_order: i, color }).eq('id', o.id))
   }
   if (isNew) await navigateTo(`/admin/products/${pid}`, { replace: true }); else await load()
 }, isNew ? 'Đã tạo. Hãy thêm phiên bản bên dưới.' : 'Đã lưu')
@@ -53,7 +56,7 @@ const dropVariant = () => { if (confirm('Xóa phiên bản này?')) run(async ()
 <template>
   <p v-if="!p" class="empty">{{ busy ? 'Đang tải...' : 'Không tìm thấy sản phẩm' }}</p>
   <template v-else>
-    <h1>{{ isNew ? 'Thêm sản phẩm' : p.name }}</h1>
+    <div class="head"><h1>{{ isNew ? 'Thêm sản phẩm' : p.name }}</h1><NuxtLink v-if="live" :to="live" target="_blank" class="btn">Xem trên web<ExternalLink /></NuxtLink></div>
     <section v-if="!isNew" class="card stack tight"><div class="row between"><h2>Phiên bản</h2><button class="btn sm" @click="edit()"><Plus />Thêm phiên bản</button></div>
       <p v-if="!variants.length" class="note">Chưa có phiên bản. Cần ít nhất một phiên bản để nhập kho và bán.</p>
       <div v-for="x in variants" :key="x.id" class="row between line"><div><span class="strong">{{ variantLabel(x) || 'Mặc định' }}</span> <span v-if="!x.is_active" class="tag">Đang ẩn</span><div class="small muted">{{ x.sku }}</div></div><div class="row"><span class="num">{{ money(x.price) }}</span><button class="btn sm" @click="edit(x)">Sửa</button></div></div></section>
@@ -64,7 +67,7 @@ const dropVariant = () => { if (confirm('Xóa phiên bản này?')) run(async ()
         <label class="field"><span>Hãng</span><select v-model="p.brand_id"><option :value="null">Không có</option><option v-for="b in brands" :key="b.id" :value="b.id">{{ b.name }}</option></select></label>
         <label class="field"><span>Quản lý kho theo</span><select v-model="p.tracking" :disabled="variants.length > 0"><option value="serial">Từng máy (IMEI, serial)</option><option value="quantity">Số lượng (phụ kiện)</option></select></label>
         <label class="field"><span>Đường dẫn</span><input v-model.trim="p.slug" placeholder="iphone-13" @input="slugTouched = true"></label></div>
-        <div class="field"><span>Ảnh (ảnh đầu là ảnh đại diện)</span><UiImages v-model="images" folder="products" /></div>
+        <div class="field"><span>Ảnh (ảnh đầu là ảnh đại diện)</span><UiImages v-model="images" v-model:color-of="colorOf" folder="products" :colors="colors.length > 1 ? colors : []" /><span v-if="colors.length > 1">Chọn màu cho ảnh: khách bấm màu nào thì chỉ thấy ảnh của màu đó.</span></div>
         <label class="field"><span>Mô tả</span><textarea v-model="p.description" rows="5" /></label>
         <label class="check"><input v-model="p.is_active" type="checkbox"><span>Hiện trên web</span></label></section>
       <section class="card stack tight"><div class="row between"><h2>Thông số kỹ thuật</h2><button type="button" class="btn sm" @click="specs.push({ k: '', v: '' })"><Plus />Thêm dòng</button></div>

@@ -72,7 +72,7 @@ tr.link:hover { background: #f8fafc; }
 .dl .total { font-weight: 700; font-size: 17px; color: var(--ink); }
 
 .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 500; white-space: nowrap; background: var(--gray-soft); color: #435263; }
-.tag.blue { background: var(--brand-soft); color: var(--brand-dark); }
+.tag.blue { background: #e4effb; color: #1b5a9c; }
 .tag.green { background: var(--green-soft); color: var(--green); }
 .tag.amber { background: var(--amber-soft); color: var(--amber); }
 .tag.red { background: var(--red-soft); color: var(--red); }
