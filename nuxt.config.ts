@@ -11,6 +11,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     // NUXT_SUPABASE_SERVICE_KEY: khóa bí mật, chỉ server đọc được, không bao giờ xuống trình duyệt
     supabaseServiceKey: '',
+    // NUXT_TELEGRAM_BOT_TOKEN: khóa bot báo đơn, để trống thì không báo
+    telegramBotToken: '',
     // NUXT_PUBLIC_SUPABASE_URL, NUXT_PUBLIC_SUPABASE_KEY (khóa publishable, công khai được)
     public: { supabaseUrl: '', supabaseKey: '' }
   },

@@ -26,5 +26,12 @@ export default defineEventHandler(async (event) => {
     if (row.error) console.error(`Ảnh thu mua ${r.code}: ${row.error.message}`)
     return !row.error
   }))
+  notifyShop(event, async () => {
+    const { data: x, error } = await serviceDb().from('buyback_requests').select('customer_name,customer_phone,device_description,declared_grade,declared_battery,note,variant:product_variants!variant_id(color,ram_gb,storage_gb,product:products(name))').eq('id', r.id).single<any>()
+    if (error) throw error
+    const v = x.variant, name = v ? [v.product.name, v.storage_gb && `${v.storage_gb}GB`, v.color].filter(Boolean).join(' ') : x.device_description
+    return [`📱 Khách muốn bán máy ${r.code}`, `Máy: ${name}`, [x.declared_grade && (x.declared_grade === '99' ? '99%' : `Loại ${x.declared_grade}`), x.declared_battery && `pin ${x.declared_battery}%`, `${saved.filter(Boolean).length} ảnh`].filter(Boolean).join(', '),
+      `Khách: ${x.customer_name}, ${x.customer_phone}`, x.note && `Ghi chú: ${x.note}`, adminLink(`buyback/${r.id}`)]
+  })
   return { code: r.code, missing_photos: saved.filter(x => !x).length }
 })

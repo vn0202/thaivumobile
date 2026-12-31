@@ -27,6 +27,7 @@ Trang quản trị chạy trên trình duyệt bằng phiên của nhân viên; 
 - Đổi màu thương hiệu: sửa `--brand` và `--accent` trong `app/assets/brand.css`, cả trang bán hàng và trang quản trị đổi theo.
 - Component: nút, ô nhập, bộ lọc ở `app/components/base`; thẻ sản phẩm, đầu trang, giỏ hàng ở `app/components/shop`.
 - Khách đọc hàng hóa bằng khóa publishable. Đặt hàng, mã giảm giá, thu mua và tra cứu đi qua `server/api`, cần khóa bí mật `NUXT_SUPABASE_SERVICE_KEY` (Supabase → Project Settings → API Keys → Secret keys). Chỉ đặt khóa này trong `.env` trên máy hoặc biến môi trường của nơi chạy web, không đưa vào mã nguồn hay biến có chữ `PUBLIC`.
+- Báo đơn qua Telegram: điền `NUXT_TELEGRAM_BOT_TOKEN` (khóa lấy từ @BotFather), rồi vào `/admin/settings` chọn nơi nhận.
 - Giới hạn số lần gửi đếm trong bộ nhớ của từng máy chủ.
 
 ## Hàng mẫu để thử
