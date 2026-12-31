@@ -8,7 +8,7 @@ const full = computed(() => props.lines.reduce((n, l) => n + l.listPrice * l.qty
 </script>
 <template>
   <aside>
-    <h3>Đơn của bạn</h3>
+    <h2>Đơn của bạn</h2>
     <ul>
       <li v-for="l in lines" :key="l.id">
         <span class="pic" :style="{ background: l.image ? 'var(--panel)' : l.bg }"><img v-if="l.image" :src="l.image" alt=""><DeviceArt v-else :kind="l.kind" :tone="l.tone" /></span>
@@ -38,9 +38,8 @@ const full = computed(() => props.lines.reduce((n, l) => n + l.listPrice * l.qty
   </aside>
 </template>
 <style scoped>
-aside { padding: clamp(20px, 3vw, 28px); border-radius: 24px; background: var(--panel); }
-li { display: flex; align-items: flex-start; gap: 14px; margin-top: 18px; }
-.pic { flex: none; display: grid; place-items: center; width: 76px; height: 82px; border-radius: 16px; overflow: hidden; }
+li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.pic { flex: none; display: grid; place-items: center; width: 76px; height: 82px; border-radius: 12px; overflow: hidden; }
 .pic svg { width: 78%; } .pic img { width: 100%; height: 100%; object-fit: cover; }
 .what { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .what a { color: var(--ink); font-weight: 600; text-decoration: none; } .what a:hover { text-decoration: underline; }
@@ -48,10 +47,10 @@ small { font-size: 14px; color: var(--muted); }
 .bad { color: var(--red); font-size: 14px; font-weight: 600; }
 .x { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -10px 0 0; border: 0; border-radius: 50%; background: none; color: var(--muted); }
 .x:hover { background: #e3e5ec; color: var(--ink); }
-.qty { display: flex; align-items: center; border-radius: 12px; background: #fff; }
+.qty { display: flex; align-items: center; border-radius: 12px; background: var(--gray); }
 .qty button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; } .qty button:disabled { opacity: .35; }
 .qty span { min-width: 24px; text-align: center; font-weight: 600; }
-.code { display: flex; align-items: flex-start; gap: 8px; margin-top: 22px; }
+.code { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
 .code .base-btn { min-height: 50px; margin-top: 29px; padding: 0 16px; border-radius: 12px; }
 .code .text-field { flex-basis: 0; }
 dl { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 20px 0; }

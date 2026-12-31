@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CircleCheck, ShoppingBag } from 'lucide-vue-next'
 import type { OrderLine } from '~/components/shop/OrderSummary.vue'
 const db = useDb(), cart = useCart(), { site, categoryName, hotline } = useSite()
 useHead({ title: 'Đặt hàng - Thái Vũ Mobile', meta: [{ name: 'robots', content: 'noindex' }] })
@@ -81,48 +82,47 @@ async function send() {
 }
 </script>
 <template>
-  <div class="wrap page">
-    <div v-if="done" class="done" role="status">
+  <div class="sheet form-page"><div class="wrap page">
+    <div v-if="done" class="box finish" role="status">
+      <CircleCheck :size="56" aria-hidden="true" />
       <h1>Đã đặt xong</h1>
-      <p class="lead">Mã đơn <b>{{ done.code }}</b>, tổng {{ money(done.total) }}. Shop sẽ gọi số {{ done.phone }} để xác nhận.</p>
+      <p class="code">Mã đơn của bạn<b>{{ done.code }}</b></p>
+      <p>Tổng {{ money(done.total) }}. Shop sẽ gọi số {{ done.phone }} để xác nhận.</p>
       <p v-if="done.hold_expires_at">Hàng được giữ cho bạn đến {{ dateTime(done.hold_expires_at) }}.</p>
-      <p>Xem lại đơn bằng mã đơn và số điện thoại ở mục <NuxtLink to="/tra-cuu">Tra cứu</NuxtLink>.</p>
-      <BaseButton to="/">Về trang chủ</BaseButton>
+      <p class="muted">Lưu lại mã đơn để xem tình trạng đơn ở mục Tra cứu.</p>
+      <div class="go"><BaseButton to="/">Về trang chủ</BaseButton><BaseButton kind="outline" :to="`/tra-cuu?don=${done.code}`">Tra cứu đơn này</BaseButton></div>
     </div>
     <template v-else>
+      <BreadCrumb :items="[['Trang chủ', '/'], ['Đặt hàng']]" />
       <h1>Đặt hàng</h1>
-      <p v-if="loading" class="empty muted">Đang xem giỏ hàng...</p>
-      <div v-else-if="loadError" class="empty"><p class="error" role="alert">{{ loadError }}</p><BaseButton @click="refresh">Tải lại</BaseButton></div>
-      <div v-else-if="!lines.length" class="empty"><p>Giỏ hàng đang trống.</p><BaseButton to="/may-cu">Xem máy đang bán</BaseButton></div>
-      <div v-else class="split">
-        <form id="order" class="stack main" novalidate @submit.prevent="send">
-          <section class="group"><h3>Người mua</h3><div class="fields">
+      <p v-if="loading" class="box empty muted">Đang xem giỏ hàng...</p>
+      <div v-else-if="loadError" class="box empty"><p class="error" role="alert">{{ loadError }}</p><BaseButton @click="refresh">Tải lại</BaseButton></div>
+      <div v-else-if="!lines.length" class="box empty"><ShoppingBag :size="48" aria-hidden="true" /><p>Giỏ hàng đang trống.</p><div class="go"><BaseButton to="/may-cu">Xem máy cũ</BaseButton><BaseButton kind="outline" to="/may-moi">Xem máy mới</BaseButton></div></div>
+      <div v-else class="duo">
+        <form id="order" class="main" novalidate @submit.prevent="send">
+          <section class="box"><h2>Người mua</h2><div class="fields">
             <TextField v-model.trim="f.name" label="Họ tên" :error="errors.name" autocomplete="name" maxlength="80" />
             <TextField v-model.trim="f.phone" label="Số điện thoại" type="tel" inputmode="tel" :error="errors.phone" hint="Shop gọi số này để xác nhận" autocomplete="tel" maxlength="16" /></div></section>
-          <section class="group"><h3 id="way">Nhận hàng</h3><div class="options" role="radiogroup" aria-labelledby="way"><OptionCard v-for="[v, t, s] in ways" :key="v" v-model="f.way" name="way" :value="v" :title="t" :text="s" /></div>
+          <section class="box"><h2 id="way">Nhận hàng</h2><div class="options" role="radiogroup" aria-labelledby="way"><OptionCard v-for="[v, t, s] in ways" :key="v" v-model="f.way" name="way" :value="v" :title="t" :text="s" /></div>
             <div v-if="f.way === 'delivery'" class="fields extra"><TextField v-model.trim="f.address" label="Địa chỉ giao" placeholder="Số nhà, đường, phường, tỉnh" :error="errors.address" autocomplete="street-address" maxlength="250" /></div>
             <div v-else-if="site.stores.length > 1" class="options extra" role="radiogroup" aria-label="Chọn cửa hàng"><OptionCard v-for="s in site.stores" :key="s.id" v-model="f.store" name="store" :value="s.id" :title="s.name" :text="s.address" /></div>
             <p v-else-if="site.stores[0]" class="extra muted">{{ site.stores[0].address }}<template v-if="site.stores[0].opening_hours">, mở cửa {{ site.stores[0].opening_hours }}</template></p></section>
-          <section class="group"><h3 id="pay">Thanh toán</h3><div class="options" role="radiogroup" aria-labelledby="pay"><OptionCard v-for="[v, t, s] in pays" :key="v" v-model="f.pay" name="pay" :value="v" :title="t" :text="s" /></div></section>
-          <TextField v-model.trim="f.note" label="Ghi chú" placeholder="Giờ tiện nghe máy..." maxlength="500" class="note" />
+          <section class="box"><h2 id="pay">Thanh toán</h2><div class="options" role="radiogroup" aria-labelledby="pay"><OptionCard v-for="[v, t, s] in pays" :key="v" v-model="f.pay" name="pay" :value="v" :title="t" :text="s" /></div></section>
+          <section class="box"><TextField v-model.trim="f.note" label="Ghi chú cho shop" placeholder="Giờ tiện nghe máy..." maxlength="500" /></section>
         </form>
-        <OrderSummary class="side" :lines="lines" :discount="voucher.discount" :voucher="voucher.code" :voucher-error="voucher.error" :voucher-busy="voucher.busy" @qty="cart.setQty" @remove="cart.remove" @apply="applyVoucher">
+        <OrderSummary class="box side" :lines="lines" :discount="voucher.discount" :voucher="voucher.code" :voucher-error="voucher.error" :voucher-busy="voucher.busy" @qty="cart.setQty" @remove="cart.remove" @apply="applyVoucher">
           <p v-if="failed" class="error" role="alert">{{ failed }}<template v-if="hotline">. Cần gấp, gọi {{ hotline }}.</template></p>
           <BaseButton type="submit" form="order" large block :disabled="sending || problem">{{ sending ? 'Đang gửi...' : 'Đặt hàng' }}</BaseButton>
           <p class="hint">{{ problem ? 'Bỏ hoặc sửa món báo đỏ để đặt hàng.' : 'Chưa cần trả tiền ngay. Shop giữ hàng và gọi xác nhận.' }}</p>
         </OrderSummary>
       </div>
     </template>
-  </div>
+  </div></div>
 </template>
 <style scoped>
-h1 { margin-bottom: 28px; }
-.main { flex: 999 1 520px; } .side { flex: 1 1 340px; }
-.extra { margin-top: 16px; }
-.main .note { flex: none; }
+.extra { margin-top: 14px; }
 .error { margin-bottom: 14px; }
 .hint { margin-top: 12px; font-size: 14px; color: var(--muted); }
-.empty { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-.done { max-width: 640px; margin: 24px auto; padding: clamp(28px, 6vw, 56px); border-radius: 28px; background: var(--accent); color: var(--on-accent); }
-.done h1 { margin-bottom: 16px; } .done p { margin-bottom: 10px; } .done a:not(.base-btn) { color: inherit; font-weight: 600; } .lead { font-size: 18px; } .done .base-btn { margin-top: 14px; }
+.sheet .empty { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 56px 20px; text-align: center; } .empty svg { color: var(--field); }
+.go { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 </style>
